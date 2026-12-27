@@ -52,9 +52,9 @@ export function AboutNoticeSection() {
             <div className="mt-5 max-w-xl space-y-4 text-[15px] leading-[1.72] text-[#A3B1C6] sm:text-base">
               <p>
                 Hinter <span className="text-[#F1F5F9]">schrauber-turke.de</span> und{' '}
-                <span className="text-[#F1F5F9]">dst-performance.de</span> steht{' '}
-                <span className="text-[#F1F5F9]">Ayhan Karabulut</span>. Geschraubt wird schon
-                viele Jahre länger — den Namen „Der Schrauber-Türke“ gibt es seit 2022.
+                <span className="text-[#F1F5F9]">dst-performance.de</span> steckt{' '}
+                <span className="text-[#F1F5F9]">Der Schrauber-Türke</span>. Geschraubt wird schon
+                viele Jahre länger — den Namen gibt es seit 2022.
               </p>
               <p>
                 Im Fokus stehen ehrliche Praxiserfahrungen rund um Mercedes-Benz, besonders die
@@ -73,7 +73,7 @@ export function AboutNoticeSection() {
               </div>
               <div className="min-w-0">
                 <p className="font-display text-base font-semibold text-white">
-                  Ayhan Karabulut
+                  Der Schrauber-Türke
                 </p>
                 <p className="mt-0.5 font-mono text-xs text-[#94A3B8]">
                   EST. 2022 · Bekannt aus der Halle &amp; YouTube

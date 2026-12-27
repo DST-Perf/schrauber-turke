@@ -275,7 +275,7 @@ export const OVERVIEW_POINTS: OverviewPoint[] = [
   {
     code: 'EST. 2022',
     label: 'Der Schrauber-Türke',
-    detail: 'von Ayhan Karabulut · langjährige Praxis',
+    detail: 'Langjährige Schrauber-Praxis & Austausch',
   },
 ];
 

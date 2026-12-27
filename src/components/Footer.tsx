@@ -34,13 +34,13 @@ export function Footer({ onOpenCreator }: { onOpenCreator?: () => void }) {
             />
           </a>
           <span className="text-xs text-[#7A889E]">
-            © 2026 schrauber-turke.de &amp; dst-performance.de · von Ayhan Karabulut · EST. 2022
+            © 2026 schrauber-turke.de &amp; dst-performance.de · Der Schrauber-Türke · EST. 2022
           </span>
         </div>
 
         <nav
           aria-label="Footer-Navigation"
-          className="flex flex-wrap items-center gap-6 text-xs text-[#A3B1C6]"
+          className="flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-[#A3B1C6] sm:gap-6"
         >
           <a href="#om642" className="hover:text-white transition-colors">
             OM642-Guide

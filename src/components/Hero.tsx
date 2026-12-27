@@ -17,7 +17,7 @@ export function Hero() {
           />
           <div className="text-left sm:text-right shrink-0">
             <p className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#F87171] sm:text-xs">
-              EST. 2022 · AYHAN KARABULUT
+              EST. 2022 · DER SCHRAUBER-TÜRKE
             </p>
             <p className="mt-0.5 text-xs text-[#94A3B8]">
               schrauber-turke.de · dst-performance.de

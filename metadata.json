@@ -1,6 +1,8 @@
 {
-  "name": "Klaraform Webdesign Studio",
-  "description": "Konzept und interaktive Vorschau für die Neugestaltung moderner Unternehmenswebseiten mit Vorher-Nachher-Vergleich, Fallstudien und Projektanfrage.",
+  "name": "Schrauber-Turke.de",
+  "description": "OM642 & OM642LS Praxiswissen: Ölkühler, Ladedrucksteller, 7G-Tronic 722.9, OM651 & 144 Technik-Erklärungen mit Checklisten von Der Schrauber-Türke.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

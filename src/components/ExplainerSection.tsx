@@ -2991,7 +2991,7 @@ export function ExplainerSection() {
       id="erklaerungen"
       className="border-b border-[#232B38] bg-[#12171F]"
     >
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-24">
         {/* Clean full-width header — never squeezed by filter chips */}
         <div className="max-w-3xl">
           <p className="mb-3 text-sm font-medium text-[#A3B1C6]">
@@ -3114,7 +3114,7 @@ export function ExplainerSection() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => handleSelectTopic(entry.id)}
-                    className={`min-h-[34px] rounded-md border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                    className={`min-h-[34px] max-w-full rounded-md border px-3 py-1.5 text-left text-xs font-medium transition-colors sm:whitespace-nowrap ${
                       active
                         ? 'border-[#DC2626] bg-[#DC2626] text-white'
                         : 'border-[#232B38] bg-[#12171F] text-[#A3B1C6] hover:border-[#3A465B] hover:text-white'

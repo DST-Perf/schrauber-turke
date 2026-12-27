@@ -79,8 +79,7 @@ function renderTopicPage(topic, allTopics) {
         image: ogImage,
         author: {
           '@type': 'Person',
-          name: 'Ayhan Karabulut',
-          alternateName: 'Der Schrauber-Türke',
+          name: 'Der Schrauber-Türke',
           url: `${SITE_URL}/`,
         },
         publisher: {
@@ -112,7 +111,7 @@ function renderTopicPage(topic, allTopics) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escHtml(title)}</title>
     <meta name="description" content="${escHtml(description)}" />
-    <meta name="author" content="Ayhan Karabulut — Der Schrauber-Türke" />
+    <meta name="author" content="Der Schrauber-Türke" />
     <meta name="theme-color" content="#0B0E12" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="${url}" />
@@ -222,7 +221,7 @@ function renderTopicPage(topic, allTopics) {
     </main>
     <footer>
       <div class="wrap">
-        © 2026 schrauber-turke.de &amp; dst-performance.de · von Ayhan Karabulut · EST. 2022 · Copyright by Schrauber-Türke
+        © 2026 schrauber-turke.de &amp; dst-performance.de · Der Schrauber-Türke · EST. 2022 · Copyright by Schrauber-Türke
       </div>
     </footer>
   </body>
@@ -264,7 +263,7 @@ function renderIndexPage(topics) {
     <header><div class="wrap"><a href="/" style="font-weight:700;color:#FFFFFF;">← Zurück zur Startseite · Der Schrauber-Türke</a></div></header>
     <main class="wrap">
       <h1>Technik einfach erklärt — Alle ${topics.length} Themen</h1>
-      <p style="color:#A3B1C6;max-width:65ch;">Direkter Zugriff auf alle Anleitungen, Schnittbilder und Diagramme rund um OM642, OM642LS, OM651, 7G-Tronic 722.9, Fahrwerk, Gebrauchtwagen-Checks und Mercedes-Historie von Ayhan Karabulut (EST. 2022).</p>
+      <p style="color:#A3B1C6;max-width:65ch;">Direkter Zugriff auf alle Anleitungen, Schnittbilder und Diagramme rund um OM642, OM642LS, OM651, 7G-Tronic 722.9, Fahrwerk, Gebrauchtwagen-Checks und Mercedes-Historie von Der Schrauber-Türke (EST. 2022).</p>
       ${Array.from(groups.entries())
         .map(
           ([group, list]) => `<section>
@@ -281,7 +280,7 @@ function renderIndexPage(topics) {
         )
         .join('\n      ')}
     </main>
-    <footer><div class="wrap">© 2026 schrauber-turke.de &amp; dst-performance.de · von Ayhan Karabulut · EST. 2022 · Copyright by Schrauber-Türke</div></footer>
+    <footer><div class="wrap">© 2026 schrauber-turke.de &amp; dst-performance.de · Der Schrauber-Türke · EST. 2022 · Copyright by Schrauber-Türke</div></footer>
   </body>
 </html>`;
 }

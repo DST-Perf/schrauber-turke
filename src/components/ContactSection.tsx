@@ -90,7 +90,7 @@ export function ContactSection() {
                 <span>info@schrauber-turke.de</span>
               </a>
               <p className="text-xs leading-[1.6] text-[#7A889E]">
-                Direkter Kontakt zu Ayhan Karabulut (Der Schrauber-Türke · EST. 2022).
+                Direkter Kontakt zu Der Schrauber-Türke (EST. 2022).
               </p>
             </div>
           </div>
