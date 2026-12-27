@@ -1,705 +1,195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Schrauber-Türke - Mercedes Fokus & Performance</title>
-    <meta name="description" content="Fokus auf Mercedes Fahrzeuge mit Expertise in OM642 Motoren. Performance Tuning nach Porsche-Standard.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --porsche-black: #000000;
-            --porsche-white: #ffffff;
-            --porsche-gray: #f5f5f5;
-            --porsche-dark-gray: #2c2c2c;
-            --porsche-red: #d5001c;
-            --porsche-silver: #e5e5e5;
-            --text-dark: #1a1a1a;
-            --text-light: #ffffff;
-            --text-gray: #666666;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background: var(--porsche-white);
-            font-weight: 400;
-            overflow-x: hidden;
-        }
-        
-        /* Header - Porsche Style */
-        .header {
-            background: var(--porsche-black);
-            color: var(--text-light);
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 2rem;
-        }
-        
-        .logo {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--text-light);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            z-index: 1001;
-        }
-        
-        .logo-accent {
-            color: var(--porsche-red);
-            font-weight: 700;
-        }
-        
-        /* Desktop Navigation */
-        .nav-links {
-            display: flex;
-            gap: 3rem;
-            align-items: center;
-        }
-        
-        .nav-links a {
-            color: var(--text-light);
-            text-decoration: none;
-            font-weight: 400;
-            font-size: 0.9rem;
-            transition: color 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            position: relative;
-        }
-        
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--porsche-red);
-            transition: width 0.3s ease;
-        }
-        
-        .nav-links a:hover {
-            color: var(--porsche-red);
-        }
-        
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-        
-        /* Mobile Menu Button */
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            padding: 0.5rem;
-            z-index: 1001;
-        }
-        
-        .menu-toggle span {
-            width: 25px;
-            height: 2px;
-            background: var(--text-light);
-            margin: 3px 0;
-            transition: 0.3s;
-        }
-        
-        /* Mobile Navigation */
-        @media (max-width: 768px) {
-            .nav-container {
-                padding: 0 1.5rem;
-            }
-            
-            .logo {
-                font-size: 1rem;
-            }
-            
-            .menu-toggle {
-                display: flex;
-            }
-            
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 80%;
-                height: 100vh;
-                background: var(--porsche-black);
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                transition: right 0.3s ease;
-                gap: 2rem;
-                padding: 2rem;
-                border-left: 1px solid rgba(255,255,255,0.1);
-            }
-            
-            .nav-links.active {
-                right: 0;
-            }
-            
-            .nav-links a {
-                font-size: 1.1rem;
-                padding: 1rem 0;
-                width: 100%;
-                text-align: center;
-                border-bottom: 1px solid rgba(255,255,255,0.1);
-            }
-            
-            /* Hamburger Animation */
-            .menu-toggle.active span:nth-child(1) {
-                transform: rotate(-45deg) translate(-5px, 6px);
-            }
-            
-            .menu-toggle.active span:nth-child(2) {
-                opacity: 0;
-            }
-            
-            .menu-toggle.active span:nth-child(3) {
-                transform: rotate(45deg) translate(-5px, -6px);
-            }
-        }
-        
-        /* Hero Section - Porsche Style - Text oben, Buttons unten */
-        .hero {
-            background: 
-                linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
-                url('Wallpaper DST Motor.jpg');
-            background-size: cover;
-            background-position: center;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            color: var(--text-light);
-            position: relative;
-            text-align: center;
-            padding: 15vh 2rem 10vh 2rem;
-        }
-        
-        .hero-content-top {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .hero-content-bottom {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .hero-subtitle {
-            font-size: 1rem;
-            font-weight: 400;
-            margin-bottom: 1rem;
-            opacity: 0.8;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-        
-        .hero-title {
-            font-size: 4rem;
-            font-weight: 300;
-            margin-bottom: 1rem;
-            line-height: 1.1;
-            letter-spacing: -1px;
-            text-transform: uppercase;
-        }
-        
-        .hero-title strong {
-            font-weight: 600;
-            display: block;
-            margin-top: 0.5rem;
-        }
-        
-        .cta-buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            margin-top: 2rem;
-        }
-        
-        .btn {
-            padding: 1.2rem 3rem;
-            border: 1px solid var(--porsche-white);
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-        }
-        
-        .btn-primary {
-            background: var(--porsche-red);
-            color: var(--porsche-white);
-            border-color: var(--porsche-red);
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: var(--porsche-white);
-            border-color: var(--porsche-white);
-        }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-        
-        .btn-primary:hover {
-            background: #b30016;
-            border-color: #b30016;
-        }
-        
-        .btn-secondary:hover {
-            background: rgba(255,255,255,0.1);
-        }
-        
-        /* Sections - Porsche Clean */
-        .section {
-            padding: 8rem 2rem;
-        }
-        
-        .section-light {
-            background: var(--porsche-white);
-        }
-        
-        .section-gray {
-            background: var(--porsche-gray);
-        }
-        
-        .section-dark {
-            background: var(--porsche-black);
-            color: var(--text-light);
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .section-title {
-            font-size: 2.2rem;
-            font-weight: 300;
-            margin-bottom: 1rem;
-            color: var(--text-dark);
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-        
-        .section-title strong {
-            font-weight: 600;
-        }
-        
-        .section-subtitle {
-            font-size: 1rem;
-            color: var(--text-gray);
-            margin-bottom: 4rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            text-align: center;
-            line-height: 1.7;
-            font-weight: 400;
-        }
-        
-        .section-dark .section-title,
-        .section-dark .section-subtitle {
-            color: var(--text-light);
-        }
-        
-        /* Services Grid - Porsche Minimal */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 3rem;
-            margin-top: 4rem;
-        }
-        
-        .service-card {
-            background: var(--porsche-white);
-            padding: 3rem 2rem;
-            text-align: center;
-            transition: all 0.3s ease;
-            position: relative;
-            border: 1px solid var(--porsche-silver);
-        }
-        
-        .service-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        
-        .service-icon {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            color: var(--porsche-red);
-        }
-        
-        .service-card h3 {
-            color: var(--text-dark);
-            margin-bottom: 1.5rem;
-            font-size: 1.3rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .service-card p {
-            color: var(--text-gray);
-            line-height: 1.7;
-            font-size: 0.95rem;
-            font-weight: 400;
-        }
-        
-        /* Engine Focus - Porsche Highlight */
-        .engine-focus {
-            background: var(--porsche-black);
-            color: var(--text-light);
-            padding: 4rem;
-            margin: 4rem auto;
-            max-width: 700px;
-            text-align: center;
-        }
-        
-        .engine-focus h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .engine-focus p {
-            font-size: 1rem;
-            line-height: 1.7;
-            opacity: 0.9;
-        }
-        
-        /* YouTube Section */
-        .youtube-section {
-            background: var(--porsche-black);
-            color: var(--text-light);
-            text-align: center;
-        }
-        
-        .youtube-container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-        }
-        
-        .video-container {
-            position: relative;
-            width: 100%;
-            height: 0;
-            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-            margin-bottom: 3rem;
-            border: 2px solid var(--porsche-red);
-        }
-        
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-        
-        .channel-link {
-            display: inline-block;
-            margin-top: 2rem;
-            color: var(--porsche-red);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: color 0.3s ease;
-        }
-        
-        .channel-link:hover {
-            color: var(--text-light);
-        }
-        
-        /* Contact Section */
-        .contact-section {
-            background: var(--porsche-gray);
-        }
-        
-        .contact-card {
-            background: var(--porsche-white);
-            padding: 4rem 3rem;
-            text-align: center;
-            max-width: 500px;
-            margin: 0 auto;
-            border: 1px solid var(--porsche-silver);
-        }
-        
-        .contact-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-dark);
-        }
-        
-        .contact-email {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--porsche-red);
-            margin-bottom: 1rem;
-        }
-        
-        .contact-description {
-            color: var(--text-gray);
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-        
-        /* Footer - Porsche Minimal */
-        .footer {
-            background: var(--porsche-black);
-            color: var(--text-light);
-            padding: 3rem 2rem;
-            text-align: center;
-        }
-        
-        .footer p {
-            opacity: 0.7;
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .disclaimer {
-            background: rgba(213, 0, 28, 0.1);
-            color: var(--text-light);
-            padding: 1.5rem;
-            margin-top: 2rem;
-            border: 1px solid rgba(213, 0, 28, 0.3);
-            font-size: 0.85rem;
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero-title { font-size: 2.5rem; }
-            .cta-buttons { flex-direction: column; align-items: center; }
-            .services-grid { grid-template-columns: 1fr; }
-            .section { padding: 5rem 1.5rem; }
-            .engine-focus { padding: 2.5rem 1.5rem; margin: 2.5rem auto; }
-            .hero { padding: 12vh 1.5rem 8vh 1.5rem; }
-            .youtube-container { padding: 3rem 1rem; }
-            .btn { padding: 1rem 2rem; }
-        }
-    </style>
-</head>
-<body>
-    <!-- Header -->
-    <header class="header">
-        <nav class="nav-container">
-            <div class="logo">Der <span class="logo-accent">Schrauber Türke</span></div>
-            
-            <!-- Desktop Navigation -->
-            <div class="nav-links" id="navLinks">
-                <a href="#mercedes">Mercedes</a>
-                <a href="#services">Leistungen</a>
-                <a href="#youtube">YouTube</a>
-                <a href="#contact">Kontakt</a>
-            </div>
-            
-            <!-- Mobile Menu Button -->
-            <div class="menu-toggle" id="menuToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OM642, OM642LS &amp; Mercedes-Praxis | Der Schrauber-Türke</title>
+    <meta
+      name="description"
+      content="OM642 &amp; OM642LS Praxiswissen: Ölkühler, Ladedrucksteller, 7G-Tronic 722.9, OM651 &amp; 144 Technik-Erklärungen mit Checklisten von Ayhan Karabulut."
+    />
+    <meta
+      name="keywords"
+      content="OM642, OM642LS, OM642 Probleme, OM642 Ölkühler, OM642 Ladedrucksteller, OM642 Kurbelgehäuseentlüftung, OM642 Ölverlust, OM642 Injektor, OM642 Rücklaufleitung, OM642 Notlauf, OM651 Steuerkette, 7G-Tronic 722.9 Getriebeölwechsel, Mercedes V6 CDI, Der Schrauber-Türke, schrauber-turke.de, DST-Performance, dst-performance.de, W164 ML, X164 GL, W211, S211, W212, W204, Mercedes Historie, Gebrauchtwagen Check"
+    />
+    <meta name="author" content="Ayhan Karabulut — Der Schrauber-Türke" />
+    <meta name="theme-color" content="#0B0E12" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://schrauber-turke.de/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Hero Section - Porsche Style mit Text oben, Buttons unten -->
-    <section class="hero">
-        <div class="hero-content-top">
-            <div class="hero-subtitle">Performance · Präzision · Passion</div>
-            <h1 class="hero-title">
-                Mercedes<br>
-                <strong>Diagnose & Reparatur Lösungen</strong>
-            </h1>
-        </div>
-        
-        <div class="hero-content-bottom">
-            <div class="cta-buttons">
-                <a href="#services" class="btn btn-primary">Leistungen entdecken</a>
-                <a href="#contact" class="btn btn-secondary">Kontakt aufnehmen</a>
-            </div>
-        </div>
-    </section>
+    <!-- OpenGraph / Social Share -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="Der Schrauber-Türke · DST-Performance" />
+    <meta property="og:url" content="https://schrauber-turke.de/" />
+    <meta
+      property="og:title"
+      content="OM642, OM642LS &amp; Mercedes-Praxis | Der Schrauber-Türke"
+    />
+    <meta
+      property="og:description"
+      content="OM642 &amp; OM642LS Praxiswissen: Ölkühler, Ladedrucksteller, 7G-Tronic 722.9, OM651 &amp; 144 Technik-Erklärungen mit Checklisten von Ayhan Karabulut."
+    />
+    <meta property="og:image" content="https://schrauber-turke.de/assets/web/og_schrauber_turke.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Der Schrauber-Türke — DST Performance Logo: OM642, OM642LS, OM651 &amp; 7G-Tronic Praxiswissen" />
 
-    <!-- Mercedes Focus -->
-    <section class="section section-light" id="mercedes">
-        <div class="container">
-            <h2 class="section-title"><strong>Mercedes</strong> Fokus</h2>
-            <p class="section-subtitle">
-                Praktische Lösungen und Tipps für Mercedes Fahrzeuge mit Schwerpunkt OM642 Motoren. Ehrliche Einschätzungen basierend auf Erfahrung.
-            </p>
-            
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">🎯</div>
-                    <h3>Mercedes Expertise</h3>
-                    <p>Fokus auf verschiedene Mercedes Modelle, praxisnahe Wartung und Optimierungen.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">⚡</div>
-                    <h3>DST-Performance</h3>
-                    <p>Praktische Tuning-Maßnahmen zur Verbesserung von Fahrleistung und Verbrauch.</p>
-                </div>
-            </div>
-            
-            <div class="engine-focus">
-                <h3>OM642 Spezialwissen</h3>
-                <p>Fundiertes Wissen über den 3.0L V6 Diesel Motor. Wartung, Diagnose und Optimierung auf Basis meiner Erfahrung.</p>
-            </div>
-        </div>
-    </section>
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="OM642, OM642LS &amp; Mercedes-Praxis | Der Schrauber-Türke"
+    />
+    <meta
+      name="twitter:description"
+      content="OM642 &amp; OM642LS Praxiswissen: Ölkühler, Ladedrucksteller, 7G-Tronic 722.9, OM651 &amp; 144 Technik-Erklärungen mit Checklisten von Ayhan Karabulut."
+    />
+    <meta name="twitter:image" content="https://schrauber-turke.de/assets/web/og_schrauber_turke.jpg" />
 
-    <!-- Services -->
-    <section class="section section-gray" id="services">
-        <div class="container">
-            <h2 class="section-title">Unsere <strong>Leistungen</strong></h2>
-            <p class="section-subtitle">
-                Transparent, praxisnah und lösungsorientiert – Leistungen passend zu Ihrem Mercedes-Projekt.
-            </p>
-            
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">🔧</div>
-                    <h3>Analyse & Beratung</h3>
-                    <p>Ehrliche Einschätzung von Fahrzeugzustand und Potenzialen für Optimierungen.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">📊</div>
-                    <h3>Diagnose & Reparatur Lösungen</h3>
-                    <p>Fehlersuche, Reparatur-Tipps und praxisnahe Lösungen basierend auf Erfahrung.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🚀</div>
-                    <h3>DST-Performance Optimierung</h3>
-                    <p>Gezielte Maßnahmen zur Verbesserung von Fahrverhalten und Effizienz.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- YouTube -->
-    <section class="section youtube-section" id="youtube">
-        <div class="container">
-            <div class="youtube-container">
-                <h2 class="section-title"><strong>YouTube</strong> Einblicke</h2>
-                <p class="section-subtitle">
-                    Praxisnahe Videos zu Mercedes Reperatur /  Wartung, Tuning, OM642 Motoren und technischen Projekten.
-                </p>
-                
-                <!-- Eingebettetes Video als Vorschau -->
-                <div class="video-container">
-                    <iframe 
-                        src="https://www.youtube.com/embed/vO6qE9vE1BE" 
-                        title="Schrauber-Türke YouTube Video"
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-                
-                <!-- Link zum gesamten Kanal -->
-                <a href="https://www.youtube.com/@Schrauber-turke" target="_blank" class="channel-link">
-                    ↗ Gesamten Kanal entdecken
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section contact-section" id="contact">
-        <div class="container">
-            <h2 class="section-title"><strong>Kontakt</strong></h2>
-            <p class="section-subtitle">
-                Einfache Kontaktaufnahme für Fragen, Beratung oder Projekte rund um Mercedes Fahrzeuge.
-            </p>
-            
-            <div class="contact-card">
-                <h3>Kontaktaufnahme</h3>
-                <div class="contact-email">info@schrauber-turke.de</div>
-                <p class="contact-description">
-                    Für Anfragen, Tipps oder unverbindliche Beratung zu Ihrem Mercedes-Projekt.
-                </p>
-                <p style="font-size:0.85rem; color:#9ca3af; margin-top:1rem;">
-Keine gewerblichen Leistungen – Kontaktaufnahme erfolgt auf rein privater Basis.
-</p>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2024 Schrauber-Türke & DST-Performance</p>
-            <p>Hobby-Schrauber mit Fokus auf Mercedes</p>
-            <p>Mercedes Fokus · OM642 Expertise · Performance Tuning</p>
-            
-            <div class="disclaimer">
-                <strong></strong> „Nicht gewerbliche, private Tätigkeit rund um Technik und Mercedes-Fahrzeuge.“
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile Menu Toggle
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-        
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            menuToggle.classList.toggle('active');
-        });
-        
-        // Close menu when clicking on a link
-        const navItems = document.querySelectorAll('.nav-links a');
-        navItems.forEach(item => {
-            item.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                menuToggle.classList.remove('active');
-            });
-        });
-        
-        // Close menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
-                navLinks.classList.remove('active');
-                menuToggle.classList.remove('active');
-            }
-        });
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://schrauber-turke.de/#website",
+            "url": "https://schrauber-turke.de/",
+            "name": "Der Schrauber-Türke",
+            "alternateName": ["DST-Performance", "schrauber-turke.de", "dst-performance.de"],
+            "inLanguage": "de-DE",
+            "dateCreated": "2022",
+            "founder": {
+              "@id": "https://schrauber-turke.de/#creator"
+            },
+            "description": "Praxiswissen zu Mercedes-Benz, OM642, OM642LS, OM651, 7G-Tronic 722.9, Gebrauchtwagen-Checks und Mercedes-Historie von Ayhan Karabulut (EST. 2022).",
+            "about": [
+              "Mercedes-Benz OM642",
+              "Mercedes-Benz OM642LS",
+              "Mercedes-Benz OM651",
+              "DST-Performance",
+              "7G-Tronic 722.9",
+              "Mercedes-Benz Historie"
+            ],
+            "sameAs": [
+              "https://dst-performance.de/",
+              "https://www.youtube.com/@Schrauber-turke",
+              "https://www.tiktok.com/@schrauber_turke",
+              "https://www.instagram.com/schrauber_turke/"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://schrauber-turke.de/#creator",
+            "name": "Ayhan Karabulut",
+            "alternateName": ["Der Schrauber-Türke", "DST-Performance"],
+            "url": "https://schrauber-turke.de/",
+            "email": "mailto:info@schrauber-turke.de",
+            "image": "https://schrauber-turke.de/assets/web/hall_logo_banner.jpg",
+            "knowsAbout": [
+              "Mercedes-Benz OM642",
+              "Mercedes-Benz OM642LS",
+              "Mercedes-Benz OM651",
+              "OM642 Ölkühler V-Raum",
+              "Turbolader Ladedrucksteller VTG",
+              "Kurbelgehäuseentlüftung",
+              "Ölfiltergehäuse Dichtung",
+              "Unterdruckpumpe",
+              "Kraftstoff-Rücklaufleitung",
+              "7G-Tronic 722.9 Getriebeölwechsel",
+              "Mercedes-Benz Baureihen und Geschichte"
+            ],
+            "sameAs": [
+              "https://www.youtube.com/@Schrauber-turke",
+              "https://www.tiktok.com/@schrauber_turke",
+              "https://www.instagram.com/schrauber_turke/"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Was ist der Unterschied zwischen OM642 und OM642LS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Der OM642LS ist die überarbeitete Evolutionsstufe des 3,0-Liter V6-Dieselmotors OM642 von Mercedes-Benz mit angepasstem Ladersystem, geänderter Peripherie und höherem Wirkungsgrad. Viele klassische Prüfpunkte wie Entlüftung, Dichtungen und saubere Ölwechselintervalle gelten für beide Varianten gleichermaßen."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Was sind typische Ursachen für Ölverlust am OM642 und OM642LS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Häufige Quellen für Ölverlust sind gealterte Dichtungen am Ölfiltergehäuse, die vordere Unterdruckpumpe (oft mit Ölspuren auf dem Keilriemen), die Kurbelgehäuseentlüftung, die rote Turbolader-Eingangsdichtung sowie der Ölkühler im V-Raum. Erst Stirnseite und Entlüftung prüfen, bevor der gesamte V-Raum zerlegt wird."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Woran erkennt man einen defekten Ladedrucksteller beim OM642?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Typische Anzeichen sind sporadischer Notlauf, fehlender Ladedruck unter Last oder Ruckeln beim Beschleunigen. Vor dem Tausch sollte stets die Leichtgängigkeit des VTG-Gestänges im Turbolader geprüft werden."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Warum läuft Öl beim OM642 oft hinten an der Getriebeglocke herunter?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Zwischen den beiden Zylinderbänken sitzt im V-Raum der Öl-Wasser-Wärmetauscher (Ölkühler). Werden die Dichtungen darunter porös, sammelt sich Öl im V-Tal und läuft durch den Ablaufkanal hinten an der Getriebeglocke nach unten — häufig verwechselt mit einem defekten Kurbelwellen-Simmerring."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Wann sollte das Getriebeöl bei der 7G-Tronic 722.9 gewechselt werden?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Praxistipps empfehlen für die 7G-Tronic (722.9) regelmäßige Öl- und Filterwechsel inklusive sauberer Ölstandskontrolle bei vorgeschriebener Getriebeöltemperatur — besonders bei Zugbetrieb, SUV-Einsatz (ML W164, GL X164) oder hohen Laufleistungen."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Warum ruckelt ein Mercedes beim Schalten oder erreicht nur ca. 60 Grad?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ruckeln beim Schalten kann Folgefehler von falschen Differenzdrucksensor- oder Luftmassenmesser-Werten sowie von zu niedrigem Getriebeölstand sein. Erreicht der Motor kaum über 60 °C, ist oft das Thermostat defekt — Folgeschaden kann eine blockierte DPF-Regeneration sein."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Was ist die häufigste Schwachstelle beim Mercedes OM651?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Beim Vierzylinder-Diesel OM651 gehören Steuerkette/Kettenspanner (getriebeseitig verbaut), Kunststoff-Kühlmittelstutzen, Wasserpumpe, Ölfiltermodul und Injektoren zu den bekanntesten Prüfpunkten."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Gehört DST-Performance.de zu Der Schrauber-Türke?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ja, dst-performance.de ist das zugehörige Projekt von schrauber-turke.de (Der Schrauber-Türke, Ayhan Karabulut, EST. 2022) und bündelt die Praxiserfahrungen rund um Effizienz, Fahrverhalten und saubere technische Basisarbeit am OM642 und OM642LS."
+                }
+              }
+            ]
+          }
+        ]
+      }
     </script>
-</body>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#0B0E12] text-[#F1F5F9] antialiased selection:bg-[#DC2626]/35 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

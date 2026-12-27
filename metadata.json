@@ -1,0 +1,6 @@
+{
+  "name": "Klaraform Webdesign Studio",
+  "description": "Konzept und interaktive Vorschau für die Neugestaltung moderner Unternehmenswebseiten mit Vorher-Nachher-Vergleich, Fallstudien und Projektanfrage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
