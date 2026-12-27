@@ -3,7 +3,6 @@ import JSZip from 'jszip';
 import {
   Archive,
   Check,
-  Code2,
   Copy,
   Download,
   Lock,
@@ -28,7 +27,6 @@ import {
   buildSyncedScriptText,
   getTotalDurationLabel,
 } from '../utils/scriptSync';
-import { downloadSourceCodeZip } from '../utils/exportSourceZip';
 
 interface CreatorHubModalProps {
   onClose: () => void;
@@ -168,20 +166,6 @@ export function CreatorHubModal({ onClose }: CreatorHubModalProps) {
     }
   };
 
-  const handleDownloadSourceZip = async (mode: 'all' | 'updated') => {
-    if (zipProgress) return;
-    setZipProgress(
-      mode === 'updated'
-        ? 'Bereite die 10 geänderten Dateien vor…'
-        : 'Bereite kompletten Quellcode vor…'
-    );
-    try {
-      await downloadSourceCodeZip(mode, (msg) => setZipProgress(msg));
-    } finally {
-      setZipProgress(null);
-    }
-  };
-
   const handleCopy = async (field: string, text: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -241,26 +225,6 @@ export function CreatorHubModal({ onClose }: CreatorHubModalProps) {
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Alle {EXPLAINER_TOPICS.length} als ZIP
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleDownloadSourceZip('updated')}
-              disabled={Boolean(zipProgress)}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#DC2626]/50 bg-[#1B1113] px-3.5 py-2 text-xs font-medium text-[#FCA5A5] transition-colors hover:border-[#DC2626] hover:text-white disabled:opacity-60 whitespace-nowrap shrink-0"
-            >
-              <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
-              Update (10 Dateien)
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleDownloadSourceZip('all')}
-              disabled={Boolean(zipProgress)}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#232B38] bg-[#0B0E12] px-3.5 py-2 text-xs font-medium text-[#E2E8F0] transition-colors hover:border-[#3A465B] hover:text-white disabled:opacity-60 whitespace-nowrap shrink-0"
-            >
-              <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
-              Quellcode (ZIP)
             </button>
 
             <button
